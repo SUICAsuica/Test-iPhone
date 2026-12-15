@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<title>キイロイトリのコインレース</title>
+<meta name="theme-color" content="#71dbfe">
+<link rel="icon" href="art/face0.webp">
+<link rel="stylesheet" href="game.css">
+</head>
+<body data-stage="loading">
+<canvas id="world" aria-label="キイロイトリのコインレース"></canvas>
+<svg style="position:absolute;width:0;height:0" xmlns="http://www.w3.org/2000/svg">
+<symbol id="speaker" viewBox="0 0 32 32"><path d="M4 12h5l8-6v20l-8-6H4Z" fill="currentColor" stroke="currentColor" stroke-width="2.5" stroke-linejoin="round"/><path stroke="currentColor" stroke-width="3" fill="none" stroke-linecap="round" d="M21 12q4 4 0 8m4-12q8 8 0 16"/></symbol>
+<symbol id="silent" viewBox="0 0 32 32"><path d="M4 12h5l8-6v20l-8-6H4Z" fill="currentColor" stroke="currentColor" stroke-width="2.5" stroke-linejoin="round"/><path stroke="currentColor" stroke-width="3" fill="none" stroke-linecap="round" d="M22 13l6 6m0-6-6 6"/></symbol>
+<symbol id="arrow" viewBox="0 0 32 32"><path d="m11 6 11 10-11 10" stroke="currentColor" stroke-width="7" fill="none" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+<symbol id="play" viewBox="0 0 32 32"><path d="M5 5Q5 1 10 3L28 14Q31 16 28 19L10 30Q5 32 5 27Z" fill="currentColor"/></symbol>
+</svg>
+<div id="loading">Loading…</div>
+<nav>
+<button class="round" id="sound" aria-label="音を消す"><svg><use href="#speaker"/></svg></button>
+<button class="round" id="help" aria-label="あそびかた">?</button>
+<button class="round" id="pause" aria-label="一時停止"><svg viewBox="0 0 32 32" fill="currentColor"><rect x="7" y="5" width="7" height="22" rx="2"/><rect x="18" y="5" width="7" height="22" rx="2"/></svg></button>
+</nav>
+<div id="menu">
+<button id="start" class="primary"><svg><use href="#play"/></svg>スタート</button>
+<div class="tip"><b class="coin">10</b>十円玉3枚でブースト！</div>
+</div>
+<div id="controls">
+<button id="left" aria-label="左へ"><svg><use href="#arrow"/></svg></button>
+<button id="right" aria-label="右へ"><svg><use href="#arrow"/></svg></button>
+</div>
+<div class="overlay" id="dialog" hidden>
+<section class="card">
+<img id="portrait" src="art/face0.webp" alt="">
+<h1 id="heading"></h1>
+<div id="drivers" aria-label="出場キャラクター"></div>
+<div id="how">
+<p><b>左右のボタン</b>でコースを2周！<br>パソコンでは ← → か A D で操作。</p>
+<p><b class="coin">10</b>十円玉を3枚取るとブースト！<br>黄色いパネルでも加速するよ。</p>
+<p><b>長押しでドリフト！</b><br>離すとミニブースト！<br>チョコと草むらでスピンに注意。</p>
+</div>
+<div id="scores">
+<div class="results"><span>タイム</span><strong id="time"></strong><span><b class="coin">10</b>十円玉</span><strong id="money"></strong><span>ベスト</span><strong id="best"></strong></div>
+</div>
+<button class="primary" id="action"></button>
+<button id="home">タイトルへ</button>
+</section>
+</div>
+<script type="module" src="game.js"></script>
+</body></html>

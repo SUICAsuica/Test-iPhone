@@ -1,0 +1,189 @@
+{
+  "browser": "158.0.8127.18",
+  "errors": [],
+  "screens": {
+    "portrait-start": {
+      "width": 390,
+      "height": 844,
+      "sampledColors": 1785
+    },
+    "portrait-help": {
+      "width": 390,
+      "height": 844,
+      "sampledColors": 1174
+    },
+    "landscape-start": {
+      "width": 844,
+      "height": 390,
+      "sampledColors": 1576
+    },
+    "landscape-help": {
+      "width": 844,
+      "height": 390,
+      "sampledColors": 1464
+    },
+    "desktop-start": {
+      "width": 1280,
+      "height": 800,
+      "sampledColors": 3782
+    },
+    "portrait-countdown": {
+      "width": 390,
+      "height": 844,
+      "sampledColors": 1188
+    },
+    "portrait-race": {
+      "width": 390,
+      "height": 844,
+      "sampledColors": 1189
+    },
+    "landscape-race": {
+      "width": 844,
+      "height": 390,
+      "sampledColors": 1500
+    },
+    "portrait-boost": {
+      "width": 390,
+      "height": 844,
+      "sampledColors": 1212
+    },
+    "portrait-result": {
+      "width": 390,
+      "height": 844,
+      "sampledColors": 841
+    },
+    "landscape-result": {
+      "width": 844,
+      "height": 390,
+      "sampledColors": 1177
+    }
+  },
+  "drivers": [
+    "キイロイトリ",
+    "リラックマ",
+    "コリラックマ",
+    "チャイロイコグマ"
+  ],
+  "before": {
+    "stage": "race",
+    "paused": false,
+    "t": 0.8860000000000007,
+    "x": -0.2178559977413481,
+    "z": 11.756085314703375,
+    "rank": 4,
+    "coins": 0,
+    "boost": 0,
+    "hit": 0,
+    "off": false,
+    "count": 0,
+    "drifting": 0,
+    "yaw": 0,
+    "roll": 0,
+    "spin": 0,
+    "spins": 0,
+    "mini": 0,
+    "marks": 0
+  },
+  "after": {
+    "stage": "race",
+    "paused": false,
+    "t": 1.472000000000001,
+    "x": 1.8870577723046031,
+    "z": 21.570857003990607,
+    "rank": 4,
+    "coins": 1,
+    "boost": 0,
+    "hit": 0,
+    "off": false,
+    "count": 0,
+    "drifting": 0,
+    "yaw": 0.01883333433649622,
+    "roll": -0.005067911916373643,
+    "spin": 0,
+    "spins": 0,
+    "mini": 0,
+    "marks": 0
+  },
+  "boost": {
+    "stage": "race",
+    "paused": false,
+    "t": 1.9840000000000015,
+    "x": 1.4334382595188562,
+    "z": 30.286793428901465,
+    "rank": 4,
+    "coins": 3,
+    "boost": 1.71,
+    "hit": 0,
+    "off": false,
+    "count": 0,
+    "drifting": 0,
+    "yaw": 0,
+    "roll": 0,
+    "spin": 0,
+    "spins": 0,
+    "mini": 0,
+    "marks": 0
+  },
+  "finish": {
+    "stage": "result",
+    "paused": true,
+    "t": 35.140763316163536,
+    "x": 0.9303941007003835,
+    "z": 864,
+    "rank": 1,
+    "coins": 39,
+    "boost": 2.276000000000014,
+    "hit": 0,
+    "off": false,
+    "count": 0,
+    "drifting": 0,
+    "yaw": -0.05300694127296428,
+    "roll": 0.01297872992226356,
+    "spin": 0,
+    "spins": 1,
+    "mini": 0,
+    "marks": 0
+  },
+  "samples": 159,
+  "retry": {
+    "stage": "count",
+    "paused": false,
+    "t": 0,
+    "x": 0,
+    "z": 0,
+    "rank": 4,
+    "coins": 0,
+    "boost": 0,
+    "hit": 0,
+    "off": false,
+    "count": 2.8920000000000026,
+    "drifting": 0,
+    "yaw": 0,
+    "roll": 0,
+    "spin": 0,
+    "spins": 0,
+    "mini": 0,
+    "marks": 0
+  },
+  "landscape": {
+    "stage": "race",
+    "paused": false,
+    "t": 1.2260000000000006,
+    "x": 2.8290897539244004,
+    "z": 18.48932027652786,
+    "rank": 4,
+    "coins": 2,
+    "boost": 0.34099999999999975,
+    "hit": 0,
+    "off": false,
+    "count": 0,
+    "drifting": 0,
+    "yaw": 0.04249180472084373,
+    "roll": -0.010100594807090961,
+    "spin": 0,
+    "spins": 0,
+    "mini": 0.34099999999999975,
+    "marks": 7
+  },
+  "passed": true
+}

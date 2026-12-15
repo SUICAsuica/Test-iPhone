@@ -1,0 +1,123 @@
+{
+  "errors": [],
+  "clips": {
+    "bgm": {
+      "duration": 26.666666666666668,
+      "numberOfChannels": 2,
+      "sampleRate": 44100,
+      "loop": true,
+      "peak": 0.8067137598991394,
+      "rms": 0.1806427994600268,
+      "edge": 0.03529737517237663
+    },
+    "boost": {
+      "duration": 0.9,
+      "numberOfChannels": 2,
+      "sampleRate": 44100,
+      "loop": false,
+      "peak": 0.5954388976097107,
+      "rms": 0.1410514433063519,
+      "edge": 0.000018256588589338207
+    },
+    "bump": {
+      "duration": 0.41,
+      "numberOfChannels": 2,
+      "sampleRate": 44100,
+      "loop": false,
+      "peak": 0.6015441417694092,
+      "rms": 0.1529559552713248,
+      "edge": 0.007271883874636842
+    },
+    "button": {
+      "duration": 0.17,
+      "numberOfChannels": 2,
+      "sampleRate": 44100,
+      "loop": false,
+      "peak": 0.37646570801734924,
+      "rms": 0.12415423453731747,
+      "edge": 0.0010046396582765738
+    },
+    "coin": {
+      "duration": 0.36,
+      "numberOfChannels": 2,
+      "sampleRate": 44100,
+      "loop": false,
+      "peak": 0.44953453540802,
+      "rms": 0.12098353435960896,
+      "edge": 0.00044521286395138304
+    },
+    "count": {
+      "duration": 0.31,
+      "numberOfChannels": 2,
+      "sampleRate": 44100,
+      "loop": false,
+      "peak": 0.5225452780723572,
+      "rms": 0.1300481889205304,
+      "edge": 0.0008403156375607068
+    },
+    "drift": {
+      "duration": 0.9,
+      "numberOfChannels": 2,
+      "sampleRate": 44100,
+      "loop": false,
+      "peak": 0.48721370100975037,
+      "rms": 0.1662063560519475,
+      "edge": 0.001817910284444224
+    },
+    "finish": {
+      "duration": 1.960249433106576,
+      "numberOfChannels": 2,
+      "sampleRate": 44100,
+      "loop": false,
+      "peak": 0.7924546003341675,
+      "rms": 0.1877308297214327,
+      "edge": 0.00154299034231542
+    },
+    "go": {
+      "duration": 0.62,
+      "numberOfChannels": 2,
+      "sampleRate": 44100,
+      "loop": false,
+      "peak": 0.6888672709465027,
+      "rms": 0.1983663441730147,
+      "edge": 0.0011904712620776081
+    },
+    "lap": {
+      "duration": 0.57,
+      "numberOfChannels": 2,
+      "sampleRate": 44100,
+      "loop": false,
+      "peak": 0.5750694870948792,
+      "rms": 0.17092299123633753,
+      "edge": 0.0003042845823983953
+    },
+    "spin": {
+      "duration": 0.86,
+      "numberOfChannels": 2,
+      "sampleRate": 44100,
+      "loop": false,
+      "peak": 0.5773156881332397,
+      "rms": 0.21274275230915257,
+      "edge": 0.0002381044687354006
+    }
+  },
+  "loopCheck": {
+    "frames": 2356096,
+    "wraps": 2,
+    "maxError": 0
+  },
+  "media": {
+    "art/yaw.webp": {
+      "parts": 9,
+      "bytes": 562882,
+      "sha256": "ccb2fa8d6985573f580a94734a56192eca5abffb25ac5cba9500b42bf7d938c0"
+    },
+    "audio/bgm.mp3": {
+      "parts": 9,
+      "bytes": 534510,
+      "sha256": "1949e47b93835768d2007d037a8d25ac2f58664a22a37aeacf96ff2f659bbb5a"
+    }
+  },
+  "oscillators": 0,
+  "passed": true
+}
