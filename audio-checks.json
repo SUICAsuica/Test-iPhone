@@ -109,8 +109,8 @@
   "media": {
     "art/yaw.webp": {
       "parts": 9,
-      "bytes": 562882,
-      "sha256": "ccb2fa8d6985573f580a94734a56192eca5abffb25ac5cba9500b42bf7d938c0"
+      "bytes": 517186,
+      "sha256": "3b4ae95c690d66746e00ddcd1b30cdabe6b2c8639ddc43c05b2c18117376f4f5"
     },
     "audio/bgm.mp3": {
       "parts": 9,

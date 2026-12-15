@@ -1,62 +1,68 @@
-// Render the shipped character assets side-by-side for model review.
+// Review the same projected drivers that are baked into each kart.
+// Only the optional comparison page reads the local sheet.
 import {browser} from './check.js';
-import {server} from '../serve.js';
+import {mkdirSync,readFileSync,existsSync} from 'node:fs';
 import assert from 'node:assert/strict';
-import {mkdirSync,readFileSync} from 'node:fs';
-import {execFileSync} from 'node:child_process';
-const page=await browser.newPage({viewport:{width:1376,height:704}});
+const page=await browser.newPage({viewport:{width:1260,height:1440}});
 const errors=[];
 page.on('pageerror',e=>errors.push(e.message));
 page.on('console',m=>{if(m.type()==='error')errors.push(m.text())});
-try {
- // The menu uses a 20 degree angle. Render true front views just for inspection.
- const dir='tools/.scratch/lineup';
- mkdirSync(dir,{recursive:true});
- const exe=dir+'/render';
- execFileSync('g++',['-O3','-fopenmp','-ffast-math','tools/toys.cpp','-lpng','-o',exe]);
- const fronts=Array.from({length:4},(_,i)=>{
-  const path=dir+'/front'+i+'.png';
-  execFileSync(exe,[String(i),'0','572','16',path]);
-  return 'data:image/png;base64,'+readFileSync(path).toString('base64');
- });
- await page.goto('http://127.0.0.1:'+(process.env.PORT||4173));
- await page.waitForSelector('#start');
- const views=await page.evaluate(async fronts=>{
-  const {names,colors}=await import('./race.js');
-  const {art}=await import('./paint.js');
-  const sheet=document.createElement('main');
-  sheet.style='position:fixed;inset:0;background:#ffe8ba;display:grid;grid-template-columns:84px repeat(4,1fr);gap:12px;padding:16px';
-  const side=document.createElement('aside');
-  side.style='display:grid;grid-template-rows:56px 1fr 1fr;place-items:center;font:24px Pop';
-  side.innerHTML='<span></span><span>正面</span><span>背面</span>';
-  sheet.append(side);
-  const views=[];
-  for(let i=0;i<4;i++){
-   const column=document.createElement('div');
-   column.style='border-radius:28px;background:#fff9e9;display:flex;align-items:center;justify-content:center;flex-direction:column;gap:6px';
-   const name=document.createElement('header');
-   name.style='border-radius:24px;padding:5px 28px;font:25px Pop;color:#562c23;background:'+colors[i]+'45';
-   name.textContent=names[i];
-   column.append(name);
-   for(const id of ['face','back','lean','turn']){
-    const img=art[id+i];
-    if(!img.complete||img.naturalWidth<350)throw Error(id+i);
-    views.push(id+i);
-    if(id==='face'||id==='back'){
-     const show=img.cloneNode();show.width=show.height=286;
-     if(id==='face')show.src=fronts[i];
-     await show.decode();
-     column.append(show);
-    }
+const sheet='reference/characters_setting_sheet.jpg';
+const measurements='setting-measurements.json';
+mkdirSync('screenshots',{recursive:true});
+try{
+ await page.addScriptTag({path:'tools/drivers.js'});
+ await page.evaluate(()=>{
+  document.body.style='margin:0';
+  const canvas=document.createElement('canvas');
+  document.body.append(canvas);
+  canvas.width=1260;canvas.height=1440;
+  const c=canvas.getContext('2d');
+  c.fillStyle='#fff8e7';c.fillRect(0,0,1260,1440);
+  c.fillStyle='#462113';c.textAlign='center';
+  c.font='900 32px "Noto Sans CJK JP",sans-serif';
+  const xs=[430,746,1062];
+  ['FRONT','SIDE','BACK'].forEach((label,j)=>c.fillText(label,xs[j],70));
+  const rows=[[1,'リラックマ',106,436],[0,'キイロイトリ',558,250],[3,'チャイロイコグマ',824,290],[2,'コリラックマ',1130,290]];
+  for(const [i,label,y,h] of rows){
+   c.fillStyle='#fff';c.beginPath();c.roundRect(20,y,1220,h,30);c.fill();
+   c.font='900 28px "Noto Sans CJK JP",sans-serif';c.fillStyle='#462113';
+   c.fillText(label,158,y+h/2+10);
+   for(let j=0;j<3;j++){
+    const size=[[211,211,208],[398,400,397],[257,263,257],[260,267,257]][i][j];
+    drawDriver(c,i,90*j,xs[j],y+(h+size)/2,size);
    }
-   sheet.append(column);
   }
-  document.body.append(sheet);
-  await document.fonts.ready;
-  return views;
- },fronts);
- assert.equal(views.length,16);
- mkdirSync('screenshots',{recursive:true});
- await page.screenshot({path:'screenshots/characters.png'});
- assert.deepEqual(errors,[]);console.log('Rendered 4 front/back pairs. All 16 asset loads passed.');
-}finally{await browser.close();server.close()}
+ });
+ const shot=path=>page.locator('canvas').screenshot({path:'screenshots/'+path+'.png'});
+ await shot('characters');
+ if(existsSync(sheet)&&existsSync(measurements)){
+  await page.evaluate(async({jpg,data})=>{
+   const canvas=document.querySelector('canvas');
+   canvas.width=1812;canvas.height=1420;
+   const c=canvas.getContext('2d'),img=new Image();img.src=jpg;await img.decode();
+   c.fillStyle='white';c.fillRect(0,0,1812,1420);
+   c.textAlign='center';c.fillStyle='#421e10';c.font='bold 23px "Noto Sans CJK JP",sans-serif';
+   const y0=[72,507,746,1041];
+   for(const j of [0,1,2]){
+    const x=604*j;
+    c.fillStyle='#fff4d7';c.fillRect(x,0,604,80);
+    c.fillStyle='#421e10';
+    c.fillText(['FRONT','SIDE','BACK'][j],x+302,31);
+    c.fillText('設定画',x+150,65);c.fillText('ゲーム',x+454,65);
+    c.fillStyle='#f6e5bf';c.fillRect(x,0,2,1420);
+    ['リラックマ','キイロイトリ','チャイロイコグマ','コリラックマ'].forEach((name,k)=>{
+     const {bounds:[left,top,right,bottom],head:[l,,r]}=data[name][j];
+     const y=[104,545,800,1107][k],h=bottom-top;
+     const refX=Math.round((l+r)/2),sy=top-y0[k]+y;
+     c.drawImage(img,left-4,top-5,right-left+8,h+10,x+150+left-refX-4,sy-5,right-left+8,h+10);
+     drawDriver(c,[1,0,3,2][k],j*90,x+454,sy+h,h);
+     c.fillStyle='#f6e5bf';c.fillRect(x,y-16,604,2);
+    });
+   }
+  },{jpg:'data:image/jpeg;base64,'+readFileSync(sheet).toString('base64'),data:JSON.parse(readFileSync(measurements))});
+  await shot('setting-comparison');
+ }
+ assert.deepEqual(errors,[]);
+ console.log('12 driver views, no console or page errors');
+}finally{await browser.close()}

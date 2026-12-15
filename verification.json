@@ -5,57 +5,57 @@
     "portrait-start": {
       "width": 390,
       "height": 844,
-      "sampledColors": 1785
+      "sampledColors": 1605
     },
     "portrait-help": {
       "width": 390,
       "height": 844,
-      "sampledColors": 1174
+      "sampledColors": 1172
     },
     "landscape-start": {
       "width": 844,
       "height": 390,
-      "sampledColors": 1576
+      "sampledColors": 1479
     },
     "landscape-help": {
       "width": 844,
       "height": 390,
-      "sampledColors": 1464
+      "sampledColors": 1480
     },
     "desktop-start": {
       "width": 1280,
       "height": 800,
-      "sampledColors": 3782
+      "sampledColors": 3337
     },
     "portrait-countdown": {
       "width": 390,
       "height": 844,
-      "sampledColors": 1188
+      "sampledColors": 1144
     },
     "portrait-race": {
       "width": 390,
       "height": 844,
-      "sampledColors": 1189
+      "sampledColors": 1127
     },
     "landscape-race": {
       "width": 844,
       "height": 390,
-      "sampledColors": 1500
+      "sampledColors": 1437
     },
     "portrait-boost": {
       "width": 390,
       "height": 844,
-      "sampledColors": 1212
+      "sampledColors": 1165
     },
     "portrait-result": {
       "width": 390,
       "height": 844,
-      "sampledColors": 841
+      "sampledColors": 818
     },
     "landscape-result": {
       "width": 844,
       "height": 390,
-      "sampledColors": 1177
+      "sampledColors": 1099
     }
   },
   "drivers": [
@@ -87,9 +87,9 @@
   "after": {
     "stage": "race",
     "paused": false,
-    "t": 1.472000000000001,
-    "x": 1.8870577723046031,
-    "z": 21.570857003990607,
+    "t": 1.4730000000000012,
+    "x": 1.8942548753897295,
+    "z": 21.587646152543243,
     "rank": 4,
     "coins": 1,
     "boost": 0,
@@ -97,8 +97,8 @@
     "off": false,
     "count": 0,
     "drifting": 0,
-    "yaw": 0.01883333433649622,
-    "roll": -0.005067911916373643,
+    "yaw": 0.018837164393133647,
+    "roll": -0.005069293162049401,
     "spin": 0,
     "spins": 0,
     "mini": 0,
@@ -107,9 +107,9 @@
   "boost": {
     "stage": "race",
     "paused": false,
-    "t": 1.9840000000000015,
-    "x": 1.4334382595188562,
-    "z": 30.286793428901465,
+    "t": 1.9850000000000017,
+    "x": 1.440588554243057,
+    "z": 30.303589802300028,
     "rank": 4,
     "coins": 3,
     "boost": 1.71,
@@ -127,24 +127,24 @@
   "finish": {
     "stage": "result",
     "paused": true,
-    "t": 35.140763316163536,
-    "x": 0.9303941007003835,
+    "t": 34.09647683552526,
+    "x": 0.2269100395570863,
     "z": 864,
     "rank": 1,
-    "coins": 39,
-    "boost": 2.276000000000014,
+    "coins": 50,
+    "boost": 2.445000000000027,
     "hit": 0,
     "off": false,
     "count": 0,
     "drifting": 0,
-    "yaw": -0.05300694127296428,
-    "roll": 0.01297872992226356,
+    "yaw": -0.07266512265632505,
+    "roll": 0.016493168540142836,
     "spin": 0,
-    "spins": 1,
-    "mini": 0,
-    "marks": 0
+    "spins": 0,
+    "mini": 0.3879999999999998,
+    "marks": 2
   },
-  "samples": 159,
+  "samples": 320,
   "retry": {
     "stage": "count",
     "paused": false,
@@ -156,7 +156,7 @@
     "boost": 0,
     "hit": 0,
     "off": false,
-    "count": 2.8920000000000026,
+    "count": 2.9710000000000005,
     "drifting": 0,
     "yaw": 0,
     "roll": 0,
@@ -168,22 +168,22 @@
   "landscape": {
     "stage": "race",
     "paused": false,
-    "t": 1.2260000000000006,
-    "x": 2.8290897539244004,
-    "z": 18.48932027652786,
+    "t": 0.9500000000000007,
+    "x": 1.651713103600396,
+    "z": 12.825156848115556,
     "rank": 4,
-    "coins": 2,
-    "boost": 0.34099999999999975,
+    "coins": 1,
+    "boost": 0,
     "hit": 0,
     "off": false,
     "count": 0,
     "drifting": 0,
-    "yaw": 0.04249180472084373,
-    "roll": -0.010100594807090961,
+    "yaw": 0,
+    "roll": 0,
     "spin": 0,
     "spins": 0,
-    "mini": 0.34099999999999975,
-    "marks": 7
+    "mini": 0,
+    "marks": 0
   },
   "passed": true
 }

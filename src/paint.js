@@ -6,7 +6,8 @@ export const clamp=(x,l,h)=>Math.max(l,Math.min(h,x));
 const canvas=document.querySelector('canvas');
 export async function preload(){
  const tasks=[];
- for(let f of ['face','back','lean','turn'])for(let i=0;i<4;i++){
+ for(let f of ['face','back','lean','turn','turnReverse','leanReverse'])for(let i=0;i<4;i++){
+  if(f.endsWith('Reverse') && i!==3)continue;
   const a=art[f+i]=new Image();a.src='art/'+f+i+'.webp';tasks.push(a.decode());
  }
  tasks.push(mediaBlob('art/yaw.webp','image/webp').then(async blob=>{
@@ -70,12 +71,17 @@ function shadow(x,y,w,h){
  c.drawImage(art.shadow,x-w,y-h,w*2,h*2);
 }
 export function racer(i,x,y,size,turn=0,face=false,bob=0){
- const view=face?'face':Math.abs(turn)>.64?'turn':Math.abs(turn)>.22?'lean':'back';
- const flip=(turn<0?-1:1)*(face?1:-1);
+ let view=face?'face':Math.abs(turn)>.64?'turn':Math.abs(turn)>.22?'lean':'back';
+ let flip=(turn<0?-1:1)*(face?1:-1);
+ // The honey mark stays on the cub's right hip when the kart turns.
+ if(i===3&&!face){
+  if(view==='back')flip=1;
+  else if(flip<0)view+='Reverse';
+ }
  shadow(x,y-size*.052,size*.5,size*.116);
  local(x,y,size,()=>{c.drawImage(art[view+i],-.5,-.954+bob,1,1)},face?turn*.03:turn*.052,flip);
 }
-// Orbit views are ray-traced at 5° steps around the common kart/driver pivot.
+// Orbit views are rendered at 5° steps around the common kart/driver pivot.
 // The model is mirror symmetric. Fold the signed yaw onto a half-turn.
 export function drivingKart(x,y,size,yaw,roll,bob){
  const angle=Math.atan2(sin(yaw),cos(yaw));
